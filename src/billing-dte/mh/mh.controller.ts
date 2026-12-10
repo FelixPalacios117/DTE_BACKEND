@@ -38,7 +38,8 @@ export class MhController {
   })
   async probarAuth(@CurrentOrg() organizationId: string) {
     const auth = await this.mhAuthService.authenticate(organizationId);
-    const ambienteLabel = auth.ambiente === '01' ? 'producción (01)' : 'pruebas (00)';
+    const ambienteLabel =
+      auth.ambiente === '01' ? 'producción (01)' : 'pruebas (00)';
     return {
       ok: true,
       ambiente: auth.ambiente,

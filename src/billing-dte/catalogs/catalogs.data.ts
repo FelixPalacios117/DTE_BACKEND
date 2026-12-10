@@ -44,7 +44,8 @@ export const CATALOG_009_TIPO_ESTABLECIMIENTO: CatalogItem[] = [
 ];
 
 // Legacy alias
-export const CATALOG_022_TIPO_ESTABLECIMIENTO = CATALOG_009_TIPO_ESTABLECIMIENTO;
+export const CATALOG_022_TIPO_ESTABLECIMIENTO =
+  CATALOG_009_TIPO_ESTABLECIMIENTO;
 
 // ==========================================
 // CAT-011: Tipos de Ítem (Bienes o Servicios)
@@ -108,7 +109,11 @@ export const CATALOG_012_MUNICIPIOS: CatalogItem[] = [
   // 05 - La Libertad
   { codigo: '23', descripcion: 'La Libertad Centro', departamentoId: '05' },
   { codigo: '24', descripcion: 'La Libertad Norte', departamentoId: '05' },
-  { codigo: '25', descripcion: 'La Libertad Sur (Santa Tecla)', departamentoId: '05' },
+  {
+    codigo: '25',
+    descripcion: 'La Libertad Sur (Santa Tecla)',
+    departamentoId: '05',
+  },
   { codigo: '26', descripcion: 'La Libertad Oeste', departamentoId: '05' },
   { codigo: '27', descripcion: 'La Libertad Costa', departamentoId: '05' },
   { codigo: '28', descripcion: 'La Libertad Este', departamentoId: '05' },
@@ -161,50 +166,180 @@ export const CATALOG_012_MUNICIPIOS: CatalogItem[] = [
 // ==========================================
 export const CATALOG_013_DISTRITOS: CatalogItem[] = [
   // San Salvador Centro (14)
-  { codigo: '01', descripcion: 'San Salvador', departamentoId: '06', municipioId: '14' },
-  { codigo: '02', descripcion: 'Mejicanos', departamentoId: '06', municipioId: '14' },
-  { codigo: '03', descripcion: 'Ayutuxtepeque', departamentoId: '06', municipioId: '14' },
-  { codigo: '04', descripcion: 'Cuscatancingo', departamentoId: '06', municipioId: '14' },
-  { codigo: '05', descripcion: 'Ciudad Delgado', departamentoId: '06', municipioId: '14' },
+  {
+    codigo: '01',
+    descripcion: 'San Salvador',
+    departamentoId: '06',
+    municipioId: '14',
+  },
+  {
+    codigo: '02',
+    descripcion: 'Mejicanos',
+    departamentoId: '06',
+    municipioId: '14',
+  },
+  {
+    codigo: '03',
+    descripcion: 'Ayutuxtepeque',
+    departamentoId: '06',
+    municipioId: '14',
+  },
+  {
+    codigo: '04',
+    descripcion: 'Cuscatancingo',
+    departamentoId: '06',
+    municipioId: '14',
+  },
+  {
+    codigo: '05',
+    descripcion: 'Ciudad Delgado',
+    departamentoId: '06',
+    municipioId: '14',
+  },
 
   // San Salvador Este (15)
-  { codigo: '01', descripcion: 'Ilopango', departamentoId: '06', municipioId: '15' },
-  { codigo: '02', descripcion: 'San Martín', departamentoId: '06', municipioId: '15' },
-  { codigo: '03', descripcion: 'Soyapango', departamentoId: '06', municipioId: '15' },
-  { codigo: '04', descripcion: 'Tonacatepeque', departamentoId: '06', municipioId: '15' },
+  {
+    codigo: '01',
+    descripcion: 'Ilopango',
+    departamentoId: '06',
+    municipioId: '15',
+  },
+  {
+    codigo: '02',
+    descripcion: 'San Martín',
+    departamentoId: '06',
+    municipioId: '15',
+  },
+  {
+    codigo: '03',
+    descripcion: 'Soyapango',
+    departamentoId: '06',
+    municipioId: '15',
+  },
+  {
+    codigo: '04',
+    descripcion: 'Tonacatepeque',
+    departamentoId: '06',
+    municipioId: '15',
+  },
 
   // San Salvador Oeste (16)
-  { codigo: '01', descripcion: 'Apopa', departamentoId: '06', municipioId: '16' },
-  { codigo: '02', descripcion: 'Nejapa', departamentoId: '06', municipioId: '16' },
+  {
+    codigo: '01',
+    descripcion: 'Apopa',
+    departamentoId: '06',
+    municipioId: '16',
+  },
+  {
+    codigo: '02',
+    descripcion: 'Nejapa',
+    departamentoId: '06',
+    municipioId: '16',
+  },
 
   // San Salvador Norte (17)
-  { codigo: '01', descripcion: 'Aguilares', departamentoId: '06', municipioId: '17' },
-  { codigo: '02', descripcion: 'El Paisnal', departamentoId: '06', municipioId: '17' },
-  { codigo: '03', descripcion: 'Guazapa', departamentoId: '06', municipioId: '17' },
+  {
+    codigo: '01',
+    descripcion: 'Aguilares',
+    departamentoId: '06',
+    municipioId: '17',
+  },
+  {
+    codigo: '02',
+    descripcion: 'El Paisnal',
+    departamentoId: '06',
+    municipioId: '17',
+  },
+  {
+    codigo: '03',
+    descripcion: 'Guazapa',
+    departamentoId: '06',
+    municipioId: '17',
+  },
 
   // San Salvador Sur (18)
-  { codigo: '01', descripcion: 'Panchimalco', departamentoId: '06', municipioId: '18' },
-  { codigo: '02', descripcion: 'Rosario de Mora', departamentoId: '06', municipioId: '18' },
-  { codigo: '03', descripcion: 'San Marcos', departamentoId: '06', municipioId: '18' },
-  { codigo: '04', descripcion: 'Santo Tomás', departamentoId: '06', municipioId: '18' },
-  { codigo: '05', descripcion: 'Santiago Texacuangos', departamentoId: '06', municipioId: '18' },
+  {
+    codigo: '01',
+    descripcion: 'Panchimalco',
+    departamentoId: '06',
+    municipioId: '18',
+  },
+  {
+    codigo: '02',
+    descripcion: 'Rosario de Mora',
+    departamentoId: '06',
+    municipioId: '18',
+  },
+  {
+    codigo: '03',
+    descripcion: 'San Marcos',
+    departamentoId: '06',
+    municipioId: '18',
+  },
+  {
+    codigo: '04',
+    descripcion: 'Santo Tomás',
+    departamentoId: '06',
+    municipioId: '18',
+  },
+  {
+    codigo: '05',
+    descripcion: 'Santiago Texacuangos',
+    departamentoId: '06',
+    municipioId: '18',
+  },
 
   // La Libertad Sur (25)
-  { codigo: '01', descripcion: 'Santa Tecla', departamentoId: '05', municipioId: '25' },
-  { codigo: '02', descripcion: 'Comasagua', departamentoId: '05', municipioId: '25' },
+  {
+    codigo: '01',
+    descripcion: 'Santa Tecla',
+    departamentoId: '05',
+    municipioId: '25',
+  },
+  {
+    codigo: '02',
+    descripcion: 'Comasagua',
+    departamentoId: '05',
+    municipioId: '25',
+  },
 
   // La Libertad Centro (23)
-  { codigo: '01', descripcion: 'San Juan Opico', departamentoId: '05', municipioId: '23' },
-  { codigo: '02', descripcion: 'Ciudad Arce', departamentoId: '05', municipioId: '23' },
+  {
+    codigo: '01',
+    descripcion: 'San Juan Opico',
+    departamentoId: '05',
+    municipioId: '23',
+  },
+  {
+    codigo: '02',
+    descripcion: 'Ciudad Arce',
+    departamentoId: '05',
+    municipioId: '23',
+  },
 
   // Santa Ana Centro (14)
-  { codigo: '01', descripcion: 'Santa Ana', departamentoId: '02', municipioId: '14' },
+  {
+    codigo: '01',
+    descripcion: 'Santa Ana',
+    departamentoId: '02',
+    municipioId: '14',
+  },
 
   // Sonsonate Centro (17)
-  { codigo: '01', descripcion: 'Sonsonate', departamentoId: '03', municipioId: '17' },
+  {
+    codigo: '01',
+    descripcion: 'Sonsonate',
+    departamentoId: '03',
+    municipioId: '17',
+  },
 
   // San Miguel Centro (21)
-  { codigo: '01', descripcion: 'San Miguel', departamentoId: '12', municipioId: '21' },
+  {
+    codigo: '01',
+    descripcion: 'San Miguel',
+    departamentoId: '12',
+    municipioId: '21',
+  },
 ];
 
 // ==========================================
@@ -231,8 +366,14 @@ export const CATALOG_014_UNIDADES_MEDIDA: CatalogItem[] = [
 // ==========================================
 export const CATALOG_015_TRIBUTOS: CatalogItem[] = [
   { codigo: '20', descripcion: 'Impuesto al Valor Agregado 13% (IVA)' },
-  { codigo: 'C3', descripcion: 'Fondo de Conservación Vial (FOVIAL $0.20/gal)' },
-  { codigo: 'D1', descripcion: 'Impuesto Especial a los Combustibles (COTRANS $0.10/gal)' },
+  {
+    codigo: 'C3',
+    descripcion: 'Fondo de Conservación Vial (FOVIAL $0.20/gal)',
+  },
+  {
+    codigo: 'D1',
+    descripcion: 'Impuesto Especial a los Combustibles (COTRANS $0.10/gal)',
+  },
   { codigo: '59', descripcion: 'Turismo 5% (Alojamiento)' },
   { codigo: 'D5', descripcion: 'Bebidas Alcohólicas Ad-valorem' },
 ];
@@ -275,12 +416,29 @@ export const CATALOG_016_FORMAS_PAGO = CATALOG_017_FORMAS_PAGO;
 // CAT-019: Actividades Económicas (Comunes)
 // ==========================================
 export const CATALOG_019_ACTIVIDADES_ECONOMICAS: CatalogItem[] = [
-  { codigo: '45201', descripcion: 'Mantenimiento y reparación de vehículos automotores' },
-  { codigo: '45300', descripcion: 'Venta de partes, piezas y accesorios para vehículos automotores' },
+  {
+    codigo: '45201',
+    descripcion: 'Mantenimiento y reparación de vehículos automotores',
+  },
+  {
+    codigo: '45300',
+    descripcion:
+      'Venta de partes, piezas y accesorios para vehículos automotores',
+  },
   { codigo: '45100', descripcion: 'Venta de vehículos automotores' },
-  { codigo: '47190', descripcion: 'Venta al por menor en comercios no especializados' },
-  { codigo: '62020', descripcion: 'Consultoría informática y gestión de instalaciones informáticas' },
-  { codigo: '69200', descripcion: 'Actividades de contabilidad, teneduría de libros y auditoría' },
+  {
+    codigo: '47190',
+    descripcion: 'Venta al por menor en comercios no especializados',
+  },
+  {
+    codigo: '62020',
+    descripcion:
+      'Consultoría informática y gestión de instalaciones informáticas',
+  },
+  {
+    codigo: '69200',
+    descripcion: 'Actividades de contabilidad, teneduría de libros y auditoría',
+  },
   { codigo: '71100', descripcion: 'Actividades de arquitectura e ingeniería' },
   { codigo: '86100', descripcion: 'Actividades de hospitales' },
   { codigo: '99000', descripcion: 'Otras actividades de servicios' },

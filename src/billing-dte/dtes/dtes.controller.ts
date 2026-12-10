@@ -65,12 +65,8 @@ export class DtesController {
       dte.jsonOriginal?.emisor?.nombre ||
       'Taller Automotriz';
     const receptorNombre =
-      dte.receptor?.nombre ||
-      dte.jsonOriginal?.receptor?.nombre ||
-      'Cliente';
-    const totalPagar = Number(
-      dte.totalPagar ?? dte.resumen?.totalPagar ?? 0,
-    );
+      dte.receptor?.nombre || dte.jsonOriginal?.receptor?.nombre || 'Cliente';
+    const totalPagar = Number(dte.totalPagar ?? dte.resumen?.totalPagar ?? 0);
 
     return this.mailService.sendDteComprobante({
       to: toEmail,
@@ -190,7 +186,10 @@ export class DtesController {
     description:
       'Comprobante procesado/observado/rechazado con respuestaMh del Ministerio de Hacienda',
   })
-  async transmitir(@CurrentOrg() organizationId: string, @Param('id') id: string) {
+  async transmitir(
+    @CurrentOrg() organizationId: string,
+    @Param('id') id: string,
+  ) {
     const result = await this.dtesService.transmitirDte(organizationId, id);
     const recipientEmail = result?.receptor?.correo?.trim();
     const okStates = ['PROCESADO', 'TRANSMITIDO', 'OBSERVADO'];
@@ -258,10 +257,7 @@ export class DtesController {
       'Consultar estado del DTE en el MH (consultadte) y actualizar estado/sello en BD',
   })
   @ApiResponse({ status: 200, description: 'Estado sincronizado desde el MH' })
-  sincronizarMh(
-    @CurrentOrg() organizationId: string,
-    @Param('id') id: string,
-  ) {
+  sincronizarMh(@CurrentOrg() organizationId: string, @Param('id') id: string) {
     return this.dtesService.sincronizarEstadoMh(organizationId, id);
   }
 

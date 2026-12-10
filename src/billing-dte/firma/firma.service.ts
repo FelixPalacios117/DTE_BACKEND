@@ -54,8 +54,7 @@ export class FirmaService {
     }
 
     const jsonBody = dte.jsonBody as unknown as Dte01FacturaJson;
-    const tipoDte =
-      jsonBody.identificacion?.tipoDte || dte.tipoDte || '01';
+    const tipoDte = jsonBody.identificacion?.tipoDte || dte.tipoDte || '01';
     const schemaVersion = jsonBody.identificacion?.version ?? dte.schemaVersion;
 
     const validation =
@@ -112,7 +111,8 @@ export class FirmaService {
 
     // 4. Actualizar DTE en base de datos
     const respPrev = (dte.respuestaMh as Record<string, unknown>) || {};
-    const integracionPrev = (respPrev._integracion as Record<string, unknown>) || {};
+    const integracionPrev =
+      (respPrev._integracion as Record<string, unknown>) || {};
 
     const updated = await this.prisma.dte.update({
       where: { id: dte.id },

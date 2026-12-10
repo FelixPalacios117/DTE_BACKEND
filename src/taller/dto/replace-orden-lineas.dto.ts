@@ -12,7 +12,9 @@ import {
 } from 'class-validator';
 
 export class OrdenTallerLineaInputDto {
-  @ApiPropertyOptional({ description: 'Producto del catálogo (repuesto/servicio)' })
+  @ApiPropertyOptional({
+    description: 'Producto del catálogo (repuesto/servicio)',
+  })
   @IsOptional()
   @IsUUID()
   productoId?: string | null;

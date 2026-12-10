@@ -33,8 +33,7 @@ export class RolesGuard implements CanActivate {
     const roleUpper = String(user.role).toUpperCase();
     const hasRole =
       requiredRoles.includes(user.role as Role) ||
-      (requiredRoles.includes(Role.ADMIN) &&
-        ADMIN_ROLE_ALIASES.has(roleUpper));
+      (requiredRoles.includes(Role.ADMIN) && ADMIN_ROLE_ALIASES.has(roleUpper));
     if (!hasRole) {
       throw new ForbiddenException(
         `Se requiere rol [${requiredRoles.join(', ')}], tu rol actual es ${user.role}`,

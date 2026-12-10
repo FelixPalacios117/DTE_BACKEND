@@ -32,15 +32,19 @@ export class MhHttpClient {
     const url = `${this.getBaseUrl(ambiente)}${path.startsWith('/') ? path : `/${path}`}`;
     const body = new URLSearchParams(formParams).toString();
 
-    return this.executeFetch<T>(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Accept: 'application/json',
-        'User-Agent': 'Facturacion-DTE-SV/2.0',
+    return this.executeFetch<T>(
+      url,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Accept: 'application/json',
+          'User-Agent': 'Facturacion-DTE-SV/2.0',
+        },
+        body,
       },
-      body,
-    }, timeoutMs);
+      timeoutMs,
+    );
   }
 
   async postJson<T = any>(
@@ -53,16 +57,20 @@ export class MhHttpClient {
     const url = `${this.getBaseUrl(ambiente)}${path.startsWith('/') ? path : `/${path}`}`;
     const cleanToken = bearerToken.replace(/^Bearer\s+/i, '').trim();
 
-    return this.executeFetch<T>(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Authorization: `Bearer ${cleanToken}`,
-        'User-Agent': 'Facturacion-DTE-SV/2.0',
+    return this.executeFetch<T>(
+      url,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${cleanToken}`,
+          'User-Agent': 'Facturacion-DTE-SV/2.0',
+        },
+        body: JSON.stringify(payload),
       },
-      body: JSON.stringify(payload),
-    }, timeoutMs);
+      timeoutMs,
+    );
   }
 
   private async executeFetch<T>(
@@ -101,7 +109,9 @@ export class MhHttpClient {
           `Tiempo de espera agotado (${Math.round(timeoutMs / 1000)}s) al conectar con el Ministerio de Hacienda (503).`,
         );
       }
-      this.logger.warn(`Error de red al conectar con MH (${url}): ${err?.message}`);
+      this.logger.warn(
+        `Error de red al conectar con MH (${url}): ${err?.message}`,
+      );
       throw new BadRequestException(
         `No se pudo conectar con el servicio del Ministerio de Hacienda: ${err?.message || 'Error de red'}`,
       );

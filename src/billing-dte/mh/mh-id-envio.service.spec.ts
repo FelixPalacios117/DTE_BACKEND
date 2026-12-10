@@ -69,7 +69,9 @@ describe('TASK-P0-01 & TASK-P0-02', () => {
         tipoDte: '01',
         schemaVersion: 2,
         jsonFirmado: 'eyJ.eyJ.sig',
-        jsonBody: { identificacion: { ambiente: '00', version: 2, tipoDte: '01' } },
+        jsonBody: {
+          identificacion: { ambiente: '00', version: 2, tipoDte: '01' },
+        },
       });
 
       expect(res.estado).toBe('PROCESADO');

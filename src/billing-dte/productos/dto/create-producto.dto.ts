@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
@@ -59,7 +59,9 @@ export class CreateProductoDto {
   @IsString()
   nombre?: string;
 
-  @ApiPropertyOptional({ example: 'Alineación y balanceo computarizado 4 ruedas' })
+  @ApiPropertyOptional({
+    example: 'Alineación y balanceo computarizado 4 ruedas',
+  })
   @IsOptional()
   @IsString()
   descripcion?: string;
@@ -72,6 +74,21 @@ export class CreateProductoDto {
   @IsNumber({}, { message: 'El precio unitario debe ser un número' })
   @IsPositive({ message: 'El precio unitario debe ser positivo' })
   precioUni: number;
+
+  @ApiPropertyOptional({
+    example: 14.5,
+    description:
+      'Costo de compra o costo interno unitario (opcional, para calcular margen y utilidad)',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === null || value === undefined || value === ''
+      ? null
+      : Number(value),
+  )
+  @IsNumber({}, { message: 'El costo de compra debe ser un número' })
+  @Min(0, { message: 'El costo de compra no puede ser negativo' })
+  costoCompra?: number | null;
 
   @ApiPropertyOptional({
     example: 59,
@@ -97,7 +114,8 @@ export class CreateProductoDto {
   @ApiPropertyOptional({
     example: ['20'],
     default: ['20'],
-    description: 'Códigos de tributos aplicables según CAT-015 (ej. 20 para IVA 13%)',
+    description:
+      'Códigos de tributos aplicables según CAT-015 (ej. 20 para IVA 13%)',
   })
   @IsOptional()
   @IsArray({ message: 'Tributos debe ser un arreglo de códigos de tributos' })
@@ -127,6 +145,7 @@ export class CreateProductoDto {
   })
   @IsOptional()
   @Type(() => Number)
+  @IsInt({ message: 'La existencia debe ser un número entero' })
   @Min(0, { message: 'La existencia no puede ser negativa' })
   existencia?: number;
 

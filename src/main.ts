@@ -10,7 +10,12 @@ import configuration from './core/config/configuration';
 };
 
 process.on('unhandledRejection', (reason, promise) => {
-  console.error('[Process] Unhandled Rejection at:', promise, 'reason:', reason);
+  console.error(
+    '[Process] Unhandled Rejection at:',
+    promise,
+    'reason:',
+    reason,
+  );
 });
 process.on('uncaughtException', (err) => {
   console.error('[Process] Uncaught Exception:', err);
@@ -21,8 +26,7 @@ async function bootstrap() {
   const config = configuration();
 
   app.setGlobalPrefix('v1');
-  const localhostDevOrigin =
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+  const localhostDevOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
   app.enableCors({
     origin: (

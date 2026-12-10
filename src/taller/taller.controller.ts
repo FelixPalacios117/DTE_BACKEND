@@ -13,7 +13,13 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiConsumes,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { memoryStorage } from 'multer';
 import { CurrentOrg } from '../core/auth/decorators/current-org.decorator';
 import { CurrentUser } from '../core/auth/decorators/current-user.decorator';
@@ -41,8 +47,7 @@ export class TallerController {
     @Query('fecha') fecha?: string,
     @Query('incluirDespachados') incluirDespachados?: string,
   ) {
-    const incluir =
-      incluirDespachados === 'true' || incluirDespachados === '1';
+    const incluir = incluirDespachados === 'true' || incluirDespachados === '1';
     return this.tallerService.listarAgenda(organizationId, fecha, incluir);
   }
 
@@ -109,10 +114,7 @@ export class TallerController {
 
   @Get('ordenes/:id')
   @ApiOperation({ summary: 'Obtener detalle completo de una ficha de ingreso' })
-  obtenerOrden(
-    @CurrentOrg() organizationId: string,
-    @Param('id') id: string,
-  ) {
+  obtenerOrden(@CurrentOrg() organizationId: string, @Param('id') id: string) {
     return this.tallerService.obtenerOrden(organizationId, id);
   }
 
@@ -148,10 +150,7 @@ export class TallerController {
 
   @Delete('ordenes/:id')
   @ApiOperation({ summary: 'Eliminar ficha de ingreso' })
-  eliminarOrden(
-    @CurrentOrg() organizationId: string,
-    @Param('id') id: string,
-  ) {
+  eliminarOrden(@CurrentOrg() organizationId: string, @Param('id') id: string) {
     return this.tallerService.eliminarOrden(organizationId, id);
   }
 
@@ -190,7 +189,11 @@ export class TallerController {
     @Param('ordenId') ordenId: string,
     @Param('fotoId') fotoId: string,
   ) {
-    return this.tallerService.streamFotoArchivo(organizationId, ordenId, fotoId);
+    return this.tallerService.streamFotoArchivo(
+      organizationId,
+      ordenId,
+      fotoId,
+    );
   }
 
   @Delete('ordenes/:ordenId/fotos/:fotoId')

@@ -25,7 +25,9 @@ export class MhConsultaService {
   ): Promise<MhRecepcionParsedResult> {
     const code = codigoGeneracion?.trim().toUpperCase();
     if (!code) {
-      throw new BadRequestException('codigoGeneracion es requerido para consultar en el MH.');
+      throw new BadRequestException(
+        'codigoGeneracion es requerido para consultar en el MH.',
+      );
     }
 
     const { token, ambiente: emisorAmbiente } =
@@ -73,7 +75,8 @@ export class MhConsultaService {
         ? (root.body as Record<string, unknown>)
         : root;
     const hasBusinessEstado =
-      typeof unwrapped.estado === 'string' && unwrapped.estado.trim().length > 0;
+      typeof unwrapped.estado === 'string' &&
+      unwrapped.estado.trim().length > 0;
 
     if (root.status === 'ERROR' && !hasBusinessEstado) {
       const errMsg =

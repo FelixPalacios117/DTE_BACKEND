@@ -444,7 +444,8 @@ export class DteBuilderService {
       nombre: r.nombre || '',
       codActividad: r.codActividad || '45201',
       descActividad:
-        r.descActividad || 'Mantenimiento y reparación de vehículos automotores',
+        r.descActividad ||
+        'Mantenimiento y reparación de vehículos automotores',
       nombreComercial: r.nombreComercial || null,
       direccion: r.direccion
         ? {
@@ -602,7 +603,8 @@ export class DteBuilderService {
     if (json?.identificacion?.version !== 4) {
       validationErrors.push({
         path: '/identificacion/version',
-        message: 'Normativa 2.0: Para CCF (03) la versión de schema debe ser 4.',
+        message:
+          'Normativa 2.0: Para CCF (03) la versión de schema debe ser 4.',
       });
     }
     if (!json?.receptor?.nit || !/^\d{9}$|^\d{14}$/.test(json.receptor.nit)) {
@@ -626,7 +628,8 @@ export class DteBuilderService {
     if (!json?.receptor?.direccion?.distrito) {
       validationErrors.push({
         path: '/receptor/direccion/distrito',
-        message: 'CCF (03) requiere distrito CAT-013 en la dirección del receptor.',
+        message:
+          'CCF (03) requiere distrito CAT-013 en la dirección del receptor.',
       });
     }
     if (!json?.cuerpoDocumento || json.cuerpoDocumento.length === 0) {
@@ -685,7 +688,8 @@ export class DteBuilderService {
     if (json?.identificacion?.version !== 4) {
       validationErrors.push({
         path: '/identificacion/version',
-        message: 'Normativa 2.0: Para Nota de Crédito (05) la versión de schema debe ser 4.',
+        message:
+          'Normativa 2.0: Para Nota de Crédito (05) la versión de schema debe ser 4.',
       });
     }
 

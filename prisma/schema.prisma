@@ -111,6 +111,7 @@ model Producto {
   nombre         String?
   descripcion    String
   precioUni      Decimal      @map("precio_uni") @db.Decimal(12, 4)
+  costoCompra    Decimal?     @map("costo_compra") @db.Decimal(12, 4)
   uniMedida      Int          @default(59) @map("uni_medida") // CAT-014: 59=Unidad
   tipoItem       Int          @default(1) @map("tipo_item")   // 1=Bienes, 2=Servicios
   tributos       String[]     @default(["20"])                // CAT-017: 20=IVA (13%)

@@ -26,12 +26,8 @@ describe('Taller (e2e)', () => {
   });
 
   it('rutas de taller requieren JWT', async () => {
-    await request(app.getHttpServer())
-      .get('/v1/taller/agenda')
-      .expect(401);
+    await request(app.getHttpServer()).get('/v1/taller/agenda').expect(401);
 
-    await request(app.getHttpServer())
-      .get('/v1/taller/ordenes')
-      .expect(401);
+    await request(app.getHttpServer()).get('/v1/taller/ordenes').expect(401);
   });
 });

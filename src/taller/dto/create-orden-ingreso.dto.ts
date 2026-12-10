@@ -13,7 +13,10 @@ import {
 } from 'class-validator';
 
 export class CreateOrdenIngresoDto {
-  @ApiPropertyOptional({ enum: EstadoOrdenTaller, default: EstadoOrdenTaller.EN_TALLER })
+  @ApiPropertyOptional({
+    enum: EstadoOrdenTaller,
+    default: EstadoOrdenTaller.EN_TALLER,
+  })
   @IsOptional()
   @IsEnum(EstadoOrdenTaller)
   estado?: EstadoOrdenTaller;
@@ -133,7 +136,9 @@ export class CreateOrdenIngresoDto {
   @IsString()
   motivoIngreso?: string;
 
-  @ApiPropertyOptional({ description: 'Motivo o trabajo solicitado por el cliente' })
+  @ApiPropertyOptional({
+    description: 'Motivo o trabajo solicitado por el cliente',
+  })
   @IsOptional()
   @IsString()
   trabajoSolicitado?: string;

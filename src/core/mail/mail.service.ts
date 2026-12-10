@@ -21,17 +21,14 @@ export class MailService {
 
   isConfigured(): boolean {
     return Boolean(
-      process.env.SMTP_HOST &&
-        process.env.SMTP_USER &&
-        process.env.SMTP_PASS,
+      process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS,
     );
   }
 
   private createTransport() {
     const host = process.env.SMTP_HOST;
     const port = Number(process.env.SMTP_PORT || '587');
-    const secure =
-      process.env.SMTP_SECURE === 'true' || port === 465;
+    const secure = process.env.SMTP_SECURE === 'true' || port === 465;
 
     return nodemailer.createTransport({
       host,

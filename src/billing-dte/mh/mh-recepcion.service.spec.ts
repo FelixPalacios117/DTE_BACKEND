@@ -55,7 +55,9 @@ describe('MH Integration (EPIC-2 & EPIC-3)', () => {
 
       expect(parsed.estado).toBe('OBSERVADO');
       expect(parsed.selloRecibido).toBe(fixture.selloRecibido);
-      expect(parsed.observaciones).toEqual(['Campo nombreComercial recomendado']);
+      expect(parsed.observaciones).toEqual([
+        'Campo nombreComercial recomendado',
+      ]);
     });
 
     it('debe mapear respuesta RECHAZADO sin sello y conservar descripción y observaciones', () => {

@@ -119,18 +119,20 @@ export class DtePdfService {
       );
       y = doc.y + 1;
       const emisorPartesDir: string[] = [];
-      if (emisor?.direccionComplemento) emisorPartesDir.push(emisor.direccionComplemento);
-      if (emisor?.direccionDistrito) emisorPartesDir.push(`Dist. ${emisor.direccionDistrito}`);
-      if (emisor?.direccionMunicipio) emisorPartesDir.push(emisor.direccionMunicipio);
-      if (emisor?.direccionDepartamento) emisorPartesDir.push(emisor.direccionDepartamento);
-      const emisorDirTexto = emisorPartesDir.length > 0 ? emisorPartesDir.join(', ') : 'San Salvador, El Salvador';
+      if (emisor?.direccionComplemento)
+        emisorPartesDir.push(emisor.direccionComplemento);
+      if (emisor?.direccionDistrito)
+        emisorPartesDir.push(`Dist. ${emisor.direccionDistrito}`);
+      if (emisor?.direccionMunicipio)
+        emisorPartesDir.push(emisor.direccionMunicipio);
+      if (emisor?.direccionDepartamento)
+        emisorPartesDir.push(emisor.direccionDepartamento);
+      const emisorDirTexto =
+        emisorPartesDir.length > 0
+          ? emisorPartesDir.join(', ')
+          : 'San Salvador, El Salvador';
 
-      doc.text(
-        `Dirección: ${emisorDirTexto}`,
-        margin,
-        y,
-        { width: 310 },
-      );
+      doc.text(`Dirección: ${emisorDirTexto}`, margin, y, { width: 310 });
       y = doc.y + 1;
       doc.text(
         `Tel: ${emisor?.telefono || '2200-0000'}  |  Email: ${emisor?.correo || 'facturacion@taller.sv'}`,
@@ -209,10 +211,14 @@ export class DtePdfService {
       // SECCIÓN: RECEPTOR (CLIENTE)
       // ==========================================
       const receptorPartesDir: string[] = [];
-      if (receptor?.direccion?.complemento) receptorPartesDir.push(receptor.direccion.complemento);
-      if (receptor?.direccion?.distrito) receptorPartesDir.push(`Dist. ${receptor.direccion.distrito}`);
-      if (receptor?.direccion?.municipio) receptorPartesDir.push(`Mun. ${receptor.direccion.municipio}`);
-      if (receptor?.direccion?.departamento) receptorPartesDir.push(`Depto. ${receptor.direccion.departamento}`);
+      if (receptor?.direccion?.complemento)
+        receptorPartesDir.push(receptor.direccion.complemento);
+      if (receptor?.direccion?.distrito)
+        receptorPartesDir.push(`Dist. ${receptor.direccion.distrito}`);
+      if (receptor?.direccion?.municipio)
+        receptorPartesDir.push(`Mun. ${receptor.direccion.municipio}`);
+      if (receptor?.direccion?.departamento)
+        receptorPartesDir.push(`Depto. ${receptor.direccion.departamento}`);
       const receptorDirTexto = receptorPartesDir.join(', ');
 
       const recBoxHeight = receptorDirTexto ? 64 : 52;
@@ -235,9 +241,7 @@ export class DtePdfService {
       });
 
       const receptorDocId =
-        receptor.numDocumento ||
-        (receptor as { nit?: string }).nit ||
-        null;
+        receptor.numDocumento || (receptor as { nit?: string }).nit || null;
       const receptorDocLabel = (receptor as { nit?: string }).nit
         ? 'NIT'
         : receptor.tipoDocumento === '36'

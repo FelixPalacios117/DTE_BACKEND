@@ -133,7 +133,9 @@ export class DtesService {
 
     for (const item of items) {
       const codigo =
-        typeof item?.codigo === 'string' ? item.codigo.trim().toUpperCase() : '';
+        typeof item?.codigo === 'string'
+          ? item.codigo.trim().toUpperCase()
+          : '';
       const cantidad = Number(item?.cantidad || 0);
       if (!codigo || !Number.isFinite(cantidad) || cantidad <= 0) continue;
 
@@ -264,7 +266,7 @@ export class DtesService {
         codigoGeneracion: dteJson.identificacion.codigoGeneracion,
         numeroControl,
         estado: 'BORRADOR',
-        jsonBody: dteJson as any,
+        jsonBody: dteJson,
         creadoPor: userId,
       },
     });
@@ -411,7 +413,8 @@ export class DtesService {
           (d.receptor?.numDocumento &&
             d.receptor.numDocumento.toLowerCase().includes(term)) ||
           (() => {
-            const rec = d.receptor as { nit?: string; nrc?: string } | undefined;
+            const rec = d.receptor as
+              { nit?: string; nrc?: string } | undefined;
             if (rec?.nit?.toLowerCase().includes(term)) return true;
             if (rec?.nrc?.toLowerCase().includes(term)) return true;
             return false;
@@ -567,15 +570,8 @@ export class DtesService {
         },
       });
 
-      if (
-        mhResult.estado === 'PROCESADO' ||
-        mhResult.estado === 'OBSERVADO'
-      ) {
-        await this.ajustarExistenciasPorDte(
-          organizationId,
-          dte.jsonBody,
-          -1,
-        );
+      if (mhResult.estado === 'PROCESADO' || mhResult.estado === 'OBSERVADO') {
+        await this.ajustarExistenciasPorDte(organizationId, dte.jsonBody, -1);
       }
 
       return this.obtenerPorId(organizationId, dte.id);

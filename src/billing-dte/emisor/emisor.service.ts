@@ -14,7 +14,7 @@ export class EmisorService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cryptoService: CryptoService,
-  ) { }
+  ) {}
 
   async getEmisor(organizationId: string) {
     const emisor = await this.prisma.emisor.findUnique({

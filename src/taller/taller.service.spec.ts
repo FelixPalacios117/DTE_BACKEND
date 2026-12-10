@@ -62,9 +62,7 @@ describe('TallerService — citas', () => {
       correlativo: { upsert: jest.fn() },
     } as any;
     const service = new TallerService(prismaMock);
-    jest
-      .spyOn(service as any, 'nextNumeroOrden')
-      .mockResolvedValue('ING-0001');
+    jest.spyOn(service as any, 'nextNumeroOrden').mockResolvedValue('ING-0001');
 
     await expect(
       service.crearOrden('org-1', 'user-1', {
@@ -98,9 +96,7 @@ describe('TallerService — agenda (smoke cita en día)', () => {
       },
     } as any;
     const service = new TallerService(prismaMock);
-    jest
-      .spyOn(service as any, 'todaySvYYYYMMDD')
-      .mockReturnValue('2026-12-05');
+    jest.spyOn(service as any, 'todaySvYYYYMMDD').mockReturnValue('2026-12-05');
 
     const res = await service.listarAgenda('org-1', '2026-12-06', false);
 

@@ -19,6 +19,7 @@ import {
 } from '@nestjs/swagger';
 import { CurrentOrg } from '../../core/auth/decorators/current-org.decorator';
 import { JwtAuthGuard } from '../../core/auth/guards/jwt-auth.guard';
+import { AjustarStockDto } from './dto/ajustar-stock.dto';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
 import { ProductosService } from './productos.service';
@@ -76,12 +77,12 @@ export class ProductosController {
   ajustarStock(
     @CurrentOrg() organizationId: string,
     @Param('id') id: string,
-    @Body() body: { cantidad: number },
+    @Body() body: AjustarStockDto,
   ) {
     return this.productosService.ajustarStock(
       organizationId,
       id,
-      Number(body?.cantidad || 0),
+      body.cantidad,
     );
   }
 

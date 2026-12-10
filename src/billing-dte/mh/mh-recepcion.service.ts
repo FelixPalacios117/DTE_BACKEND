@@ -41,7 +41,9 @@ export function parseMhRecepcionResponse(
 ): MhRecepcionParsedResult {
   const raw = unwrapMhRecepcionPayload(rawData);
 
-  const rawEstado = String(raw.estado ?? '').toUpperCase().trim();
+  const rawEstado = String(raw.estado ?? '')
+    .toUpperCase()
+    .trim();
   const observaciones = Array.isArray(raw.observaciones)
     ? raw.observaciones.map((o) => String(o)).filter(Boolean)
     : [];
@@ -234,7 +236,8 @@ export class MhRecepcionService {
         : {};
     const unwrapped = unwrapMhRecepcionPayload(response.data);
     const hasBusinessEstado =
-      typeof unwrapped.estado === 'string' && unwrapped.estado.trim().length > 0;
+      typeof unwrapped.estado === 'string' &&
+      unwrapped.estado.trim().length > 0;
 
     if (root.status === 'ERROR' && !hasBusinessEstado) {
       const errMsg =

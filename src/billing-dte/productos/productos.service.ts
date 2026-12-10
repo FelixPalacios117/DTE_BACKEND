@@ -17,6 +17,12 @@ export class ProductosService {
       ...p,
       precioUni:
         typeof p.precioUni === 'number' ? p.precioUni : Number(p.precioUni),
+      costoCompra:
+        p.costoCompra === undefined || p.costoCompra === null
+          ? null
+          : typeof p.costoCompra === 'number'
+            ? p.costoCompra
+            : Number(p.costoCompra),
       existencia:
         p.existencia === undefined || p.existencia === null
           ? 0
@@ -139,6 +145,7 @@ export class ProductosService {
         nombre: dto.nombre?.trim() || null,
         descripcion: resolvedDesc,
         precioUni: dto.precioUni,
+        costoCompra: dto.costoCompra ?? null,
         uniMedida: dto.uniMedida ?? 59,
         tipoItem: dto.tipoItem ?? 1,
         tributos:
@@ -196,6 +203,8 @@ export class ProductosService {
           nombre: nextNombre,
           descripcion: nextDescripcion,
           precioUni: dto.precioUni !== undefined ? dto.precioUni : undefined,
+          costoCompra:
+            dto.costoCompra !== undefined ? dto.costoCompra : undefined,
           uniMedida: dto.uniMedida,
           tipoItem: dto.tipoItem,
           tributos: dto.tributos,
@@ -230,6 +239,7 @@ export class ProductosService {
         controlaStock: true,
         existencia: nuevoStock,
       },
+      include: { variantes: { orderBy: { orden: 'asc' } } },
     });
 
     return this.formatProducto(updated);

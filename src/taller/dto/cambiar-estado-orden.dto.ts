@@ -1,6 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { EstadoOrdenTaller } from '@prisma/client';
-import { IsEnum, IsISO8601, IsOptional, IsString, MinLength } from 'class-validator';
+import {
+  IsEnum,
+  IsISO8601,
+  IsOptional,
+  IsString,
+  MinLength,
+} from 'class-validator';
 
 export class CambiarEstadoOrdenDto {
   @ApiProperty({ enum: EstadoOrdenTaller })
@@ -8,7 +14,8 @@ export class CambiarEstadoOrdenDto {
   estado: EstadoOrdenTaller;
 
   @ApiPropertyOptional({
-    description: 'Fecha/hora de entrega o término (obligatorio al pasar a LISTO o DESPACHADO)',
+    description:
+      'Fecha/hora de entrega o término (obligatorio al pasar a LISTO o DESPACHADO)',
   })
   @IsOptional()
   @IsISO8601()
@@ -24,7 +31,9 @@ export class CambiarEstadoOrdenDto {
   @IsISO8601()
   fechaDespacho?: string;
 
-  @ApiPropertyOptional({ description: 'Descripción del trabajo realizado (obligatorio en LISTO)' })
+  @ApiPropertyOptional({
+    description: 'Descripción del trabajo realizado (obligatorio en LISTO)',
+  })
   @IsOptional()
   @IsString()
   @MinLength(3)

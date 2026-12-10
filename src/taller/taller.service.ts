@@ -256,8 +256,11 @@ export class TallerService {
     });
 
     if (estado === EstadoOrdenTaller.LISTO) {
-      const trabajo =
-        (opts?.trabajoRealizado ?? current.trabajoRealizado ?? '').trim();
+      const trabajo = (
+        opts?.trabajoRealizado ??
+        current.trabajoRealizado ??
+        ''
+      ).trim();
       if (trabajo.length < MIN_TRABAJO_REALIZADO_LEN) {
         throw new BadRequestException(
           `Al marcar Listo debe indicar el trabajo realizado (mínimo ${MIN_TRABAJO_REALIZADO_LEN} caracteres).`,
@@ -271,7 +274,8 @@ export class TallerService {
     }
 
     if (estado === EstadoOrdenTaller.DESPACHADO) {
-      const entregaFinal = entrega ?? current.fechaTermino ?? current.fechaPromesa;
+      const entregaFinal =
+        entrega ?? current.fechaTermino ?? current.fechaPromesa;
       if (!entregaFinal) {
         throw new BadRequestException(
           'No se puede despachar sin una fecha de término o promesa de entrega registrada.',
@@ -509,7 +513,9 @@ export class TallerService {
       where,
       include: {
         cliente: { select: { id: true, nombre: true, numDocumento: true } },
-        vehiculo: { select: { id: true, placa: true, marca: true, modelo: true } },
+        vehiculo: {
+          select: { id: true, placa: true, marca: true, modelo: true },
+        },
       },
       orderBy: { createdAt: 'desc' },
       take: 200,
@@ -561,9 +567,7 @@ export class TallerService {
 
     const estado = dto.estado ?? EstadoOrdenTaller.EN_TALLER;
     const trabajoSolicitado =
-      dto.trabajoSolicitado?.trim() ||
-      dto.motivoIngreso?.trim() ||
-      null;
+      dto.trabajoSolicitado?.trim() || dto.motivoIngreso?.trim() || null;
 
     if (estado === EstadoOrdenTaller.CITA && !dto.fechaCita) {
       throw new BadRequestException(
@@ -571,7 +575,10 @@ export class TallerService {
       );
     }
 
-    if (estado === EstadoOrdenTaller.LISTO || estado === EstadoOrdenTaller.DESPACHADO) {
+    if (
+      estado === EstadoOrdenTaller.LISTO ||
+      estado === EstadoOrdenTaller.DESPACHADO
+    ) {
       const mockCurrent = {
         fechaTermino: dto.fechaTermino ? new Date(dto.fechaTermino) : null,
         fechaPromesa: dto.fechaPromesa ? new Date(dto.fechaPromesa) : null,
@@ -592,52 +599,53 @@ export class TallerService {
           ? new Date(dto.fechaIngreso)
           : new Date();
 
-    return this.prisma.ordenIngreso.create({
-      data: {
-        organizationId,
-        numeroOrden,
-        estado,
-        clienteId: dto.clienteId || null,
-        clienteNombre: dto.clienteNombre.trim(),
-        clienteTelefono: dto.clienteTelefono?.trim() || null,
-        clienteCorreo: dto.clienteCorreo?.trim() || null,
-        asesorServicio: dto.asesorServicio?.trim() || null,
-        vehiculoId: vehiculo.id,
-        marca: dto.marca.trim(),
-        modelo: dto.modelo.trim(),
-        anio: dto.anio ?? null,
-        placa: cleanPlaca,
-        kilometraje: dto.kilometraje ?? null,
-        color: dto.color?.trim() || null,
-        tipoCombustible: dto.tipoCombustible || 'GASOLINA',
-        nivelCombustible: dto.nivelCombustible ?? 50,
-        fechaCita: dto.fechaCita ? new Date(dto.fechaCita) : null,
-        fechaIngreso:
-          estado === EstadoOrdenTaller.CITA
-            ? fechaIngresoResolved
-            : (fechaIngresoResolved ?? new Date()),
-        fechaPromesa: dto.fechaPromesa ? new Date(dto.fechaPromesa) : null,
-        fechaTermino: dto.fechaTermino ? new Date(dto.fechaTermino) : null,
-        fechaDespacho:
-          dto.fechaDespacho
+    return this.prisma.ordenIngreso
+      .create({
+        data: {
+          organizationId,
+          numeroOrden,
+          estado,
+          clienteId: dto.clienteId || null,
+          clienteNombre: dto.clienteNombre.trim(),
+          clienteTelefono: dto.clienteTelefono?.trim() || null,
+          clienteCorreo: dto.clienteCorreo?.trim() || null,
+          asesorServicio: dto.asesorServicio?.trim() || null,
+          vehiculoId: vehiculo.id,
+          marca: dto.marca.trim(),
+          modelo: dto.modelo.trim(),
+          anio: dto.anio ?? null,
+          placa: cleanPlaca,
+          kilometraje: dto.kilometraje ?? null,
+          color: dto.color?.trim() || null,
+          tipoCombustible: dto.tipoCombustible || 'GASOLINA',
+          nivelCombustible: dto.nivelCombustible ?? 50,
+          fechaCita: dto.fechaCita ? new Date(dto.fechaCita) : null,
+          fechaIngreso:
+            estado === EstadoOrdenTaller.CITA
+              ? fechaIngresoResolved
+              : (fechaIngresoResolved ?? new Date()),
+          fechaPromesa: dto.fechaPromesa ? new Date(dto.fechaPromesa) : null,
+          fechaTermino: dto.fechaTermino ? new Date(dto.fechaTermino) : null,
+          fechaDespacho: dto.fechaDespacho
             ? new Date(dto.fechaDespacho)
             : estado === EstadoOrdenTaller.DESPACHADO
               ? new Date()
               : null,
-        inspeccion: (dto.inspeccion ?? {}) as any,
-        accesorios: (dto.accesorios ?? {}) as any,
-        danos: (dto.danos ?? []) as any,
-        observacionesAsesor: dto.observacionesAsesor?.trim() || null,
-        motivoIngreso: dto.motivoIngreso?.trim() || trabajoSolicitado,
-        trabajoSolicitado,
-        trabajoRealizado: dto.trabajoRealizado?.trim() || null,
-        facturaDteId: dto.facturaDteId || null,
-        firmaCliente: dto.firmaCliente || null,
-        firmaAsesor: dto.firmaAsesor || null,
-        creadoPor: userId,
-      },
-      include: this.ordenDetailInclude,
-    }).then((o) => this.mapOrdenDetail(o));
+          inspeccion: (dto.inspeccion ?? {}) as any,
+          accesorios: (dto.accesorios ?? {}) as any,
+          danos: (dto.danos ?? []) as any,
+          observacionesAsesor: dto.observacionesAsesor?.trim() || null,
+          motivoIngreso: dto.motivoIngreso?.trim() || trabajoSolicitado,
+          trabajoSolicitado,
+          trabajoRealizado: dto.trabajoRealizado?.trim() || null,
+          facturaDteId: dto.facturaDteId || null,
+          firmaCliente: dto.firmaCliente || null,
+          firmaAsesor: dto.firmaAsesor || null,
+          creadoPor: userId,
+        },
+        include: this.ordenDetailInclude,
+      })
+      .then((o) => this.mapOrdenDetail(o));
   }
 
   async actualizarOrden(
@@ -652,7 +660,9 @@ export class TallerService {
       throw new NotFoundException(`Ficha de ingreso '${id}' no encontrada`);
     }
     const current = await this.obtenerOrden(organizationId, id);
-    const cleanPlaca = dto.placa ? this.normalizePlaca(dto.placa) : current.placa;
+    const cleanPlaca = dto.placa
+      ? this.normalizePlaca(dto.placa)
+      : current.placa;
 
     const nextEstado = dto.estado ?? current.estado;
     const nextTrabajo =
@@ -721,7 +731,8 @@ export class TallerService {
           tipoCombustible: dto.tipoCombustible ?? current.tipoCombustible,
         },
         update: {
-          clienteId: dto.clienteId !== undefined ? dto.clienteId || null : undefined,
+          clienteId:
+            dto.clienteId !== undefined ? dto.clienteId || null : undefined,
           marca: dto.marca?.trim(),
           modelo: dto.modelo?.trim(),
           anio: dto.anio,
@@ -757,7 +768,8 @@ export class TallerService {
       where: { id: current.id },
       data: {
         estado: dto.estado,
-        clienteId: dto.clienteId !== undefined ? dto.clienteId || null : undefined,
+        clienteId:
+          dto.clienteId !== undefined ? dto.clienteId || null : undefined,
         clienteNombre: dto.clienteNombre?.trim(),
         clienteTelefono:
           dto.clienteTelefono !== undefined
@@ -804,7 +816,8 @@ export class TallerService {
             ? dto.fechaDespacho
               ? new Date(dto.fechaDespacho)
               : null
-            : dto.estado === EstadoOrdenTaller.DESPACHADO && !current.fechaDespacho
+            : dto.estado === EstadoOrdenTaller.DESPACHADO &&
+                !current.fechaDespacho
               ? new Date()
               : undefined,
         inspeccion: dto.inspeccion as any,
@@ -853,7 +866,9 @@ export class TallerService {
     const fechaTermino = dto.fechaTermino
       ? new Date(dto.fechaTermino)
       : undefined;
-    const fechaPromesa = dto.fechaPromesa ? new Date(dto.fechaPromesa) : undefined;
+    const fechaPromesa = dto.fechaPromesa
+      ? new Date(dto.fechaPromesa)
+      : undefined;
 
     const observacionesEstado =
       dto.observacionesAsesor !== undefined
@@ -979,7 +994,9 @@ export class TallerService {
     }
     const mime = file.mimetype?.toLowerCase() ?? '';
     if (!FOTO_MIME_PERMITIDOS.has(mime)) {
-      throw new BadRequestException('Formato no permitido (use JPG, PNG o WebP).');
+      throw new BadRequestException(
+        'Formato no permitido (use JPG, PNG o WebP).',
+      );
     }
 
     const count = await this.prisma.ordenIngresoFoto.count({
@@ -993,12 +1010,14 @@ export class TallerService {
 
     const ext =
       extname(file.originalname || '').toLowerCase() ||
-      (mime === 'image/png' ? '.png' : mime === 'image/webp' ? '.webp' : '.jpg');
-    const storageKey = [
-      organizationId,
-      ordenId,
-      `${randomUUID()}${ext}`,
-    ].join('/');
+      (mime === 'image/png'
+        ? '.png'
+        : mime === 'image/webp'
+          ? '.webp'
+          : '.jpg');
+    const storageKey = [organizationId, ordenId, `${randomUUID()}${ext}`].join(
+      '/',
+    );
     const abs = tallerFotoAbsPath(storageKey);
     await mkdir(dirname(abs), { recursive: true });
     await writeFile(abs, file.buffer);
@@ -1056,6 +1075,9 @@ export class TallerService {
     const current = await this.obtenerOrden(organizationId, id);
     await removeOrdenUploadDir(organizationId, current.id);
     await this.prisma.ordenIngreso.delete({ where: { id: current.id } });
-    return { success: true, message: 'Ficha de ingreso eliminada correctamente' };
+    return {
+      success: true,
+      message: 'Ficha de ingreso eliminada correctamente',
+    };
   }
 }
