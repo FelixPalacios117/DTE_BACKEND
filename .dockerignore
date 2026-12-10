@@ -1,0 +1,17 @@
+node_modules
+dist
+.pg_local
+.git
+.gitignore
+.env
+.env.test
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage
+test
+.vscode
+.idea
+README.md
+

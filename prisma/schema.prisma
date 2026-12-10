@@ -1,0 +1,299 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OPERADOR
+}
+
+model Organization {
+  id           String        @id @default(uuid())
+  name         String
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  users        User[]
+  emisor       Emisor?
+  clientes     Cliente[]
+  productos    Producto[]
+  correlativos Correlativo[]
+  dtes         Dte[]
+  vehiculos    Vehiculo[]
+  ordenesTaller OrdenIngreso[]
+
+  @@map("organizations")
+}
+
+model User {
+  id             String       @id @default(uuid())
+  email          String       @unique
+  name           String?
+  passwordHash   String       @map("password_hash")
+  role           Role         @default(OPERADOR)
+  status         String       @default("ACTIVO")
+  refreshToken   String?      @map("refresh_token")
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Emisor {
+  id                          String       @id @default(uuid())
+  organizationId              String       @unique @map("organization_id")
+  organization                Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  nit                         String
+  nrc                         String
+  nombre                      String       // Razón Social
+  nombreComercial             String?      @map("nombre_comercial")
+  telefono                    String
+  correo                      String
+  codActividad                String       @map("cod_actividad") // CAT-019
+  descActividad               String       @map("desc_actividad")
+  tipoEstablecimiento         String       @default("01") @map("tipo_establecimiento") // CAT-022 (01=Casa Matriz)
+  ambiente                    String       @default("00") // 00=Pruebas, 01=Producción
+  direccionDepartamento       String       @map("direccion_departamento") // CAT-011
+  direccionMunicipio          String       @map("direccion_municipio")    // CAT-012
+  direccionDistrito           String?      @map("direccion_distrito")     // CAT-013 (Normativa 2.0)
+  direccionComplemento        String       @map("direccion_complemento")
+  mhUser                      String?      @map("mh_user")
+  mhPasswordEncrypted         String?      @map("mh_password_encrypted")
+  mhTokenEncrypted            String?      @map("mh_token_encrypted")
+  mhTokenExpiresAt            DateTime?    @map("mh_token_expires_at")
+  certificateP12Base64Encrypted String?    @map("certificate_p12_base64_encrypted")
+  certificatePasswordEncrypted String?     @map("certificate_password_encrypted")
+  certificateUploaded         Boolean      @default(false) @map("certificate_uploaded")
+  createdAt                   DateTime     @default(now()) @map("created_at")
+  updatedAt                   DateTime     @updatedAt @map("updated_at")
+
+  @@map("emisores")
+}
+
+model Cliente {
+  id                    String       @id @default(uuid())
+  organizationId        String       @map("organization_id")
+  organization          Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tipoDocumento         String       @map("tipo_documento") // CAT-002: 36=NIT, 13=DUI, 02=Pasaporte, etc.
+  numDocumento          String       @map("num_documento")
+  nrc                   String?
+  nombre                String
+  nombreComercial       String?      @map("nombre_comercial")
+  telefono              String?
+  correo                String?
+  codActividad          String?      @map("cod_actividad")
+  descActividad         String?      @map("desc_actividad")
+  direccionDepartamento String?      @map("direccion_departamento") // CAT-011
+  direccionMunicipio    String?      @map("direccion_municipio")    // CAT-012
+  direccionDistrito     String?      @map("direccion_distrito")     // CAT-013 (Normativa 2.0)
+  direccionComplemento  String?      @map("direccion_complemento")
+  createdAt             DateTime     @default(now()) @map("created_at")
+  updatedAt             DateTime     @updatedAt @map("updated_at")
+  vehiculos             Vehiculo[]
+  ordenesTaller         OrdenIngreso[]
+
+  @@unique([organizationId, tipoDocumento, numDocumento])
+  @@map("clientes")
+}
+
+model Producto {
+  id             String       @id @default(uuid())
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  codigo         String?
+  nombre         String?
+  descripcion    String
+  precioUni      Decimal      @map("precio_uni") @db.Decimal(12, 4)
+  uniMedida      Int          @default(59) @map("uni_medida") // CAT-014: 59=Unidad
+  tipoItem       Int          @default(1) @map("tipo_item")   // 1=Bienes, 2=Servicios
+  tributos       String[]     @default(["20"])                // CAT-017: 20=IVA (13%)
+  existencia     Decimal      @default(0) @map("existencia") @db.Decimal(12, 4)
+  controlaStock  Boolean      @default(false) @map("controla_stock")
+  stockMinimo    Int          @default(0) @map("stock_minimo")
+  activo         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+  lineasTaller   OrdenTallerLinea[]
+  variantes      ProductoVariante[]
+
+  @@unique([organizationId, codigo])
+  @@map("productos")
+}
+
+model ProductoVariante {
+  id                 String   @id @default(uuid())
+  productoId         String   @map("producto_id")
+  producto           Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+  etiqueta           String
+  marcasCompatibles  String[] @default([]) @map("marcas_compatibles")
+  modelosCompatibles String?  @map("modelos_compatibles")
+  precioUni          Decimal  @map("precio_uni") @db.Decimal(12, 4)
+  notas              String?
+  orden              Int      @default(0)
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("producto_variantes")
+}
+
+model Correlativo {
+  id              String       @id @default(uuid())
+  organizationId  String       @map("organization_id")
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tipoDte         String       @map("tipo_dte")        // "01", "03", etc.
+  establecimiento String       @map("establecimiento") // e.g. "0001"
+  puntoVenta      String       @map("punto_venta")     // e.g. "0001"
+  ultimoNumero    BigInt       @default(0) @map("ultimo_numero")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  @@unique([organizationId, tipoDte, establecimiento, puntoVenta])
+  @@map("correlativos")
+}
+
+model Dte {
+  id               String       @id @default(uuid())
+  organizationId   String       @map("organization_id")
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tipoDte          String       @map("tipo_dte")
+  schemaVersion    Int          @default(2) @map("schema_version") // Normativa 2.0 (FE=2, CCF=4, etc.)
+  codigoGeneracion String       @unique @map("codigo_generacion")
+  numeroControl    String?      @map("numero_control")
+  estado           String       @default("BORRADOR") // BORRADOR, FIRMADO, TRANSMITIDO, RECHAZADO, INVALIDADO
+  jsonBody         Json?        @map("json_body")
+  jsonFirmado      Json?        @map("json_firmado")
+  selloRecibido    String?      @map("sello_recibido")
+  respuestaMh      Json?        @map("respuesta_mh")
+  creadoPor        String       @map("creado_por")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  @@map("dtes")
+}
+
+enum EstadoOrdenTaller {
+  CITA
+  EN_TALLER
+  LISTO
+  DESPACHADO
+  CANCELADO
+}
+
+model Vehiculo {
+  id              String         @id @default(uuid())
+  organizationId  String         @map("organization_id")
+  organization    Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  clienteId       String?        @map("cliente_id")
+  cliente         Cliente?       @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  placa           String
+  marca           String
+  modelo          String
+  anio            Int?
+  color           String?
+  tipoCombustible String         @default("GASOLINA") @map("tipo_combustible")
+  vin             String?
+  ordenes         OrdenIngreso[]
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  @@unique([organizationId, placa])
+  @@map("vehiculos")
+}
+
+model OrdenIngreso {
+  id                  String            @id @default(uuid())
+  organizationId      String            @map("organization_id")
+  organization        Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  numeroOrden         String            @map("numero_orden")
+  estado              EstadoOrdenTaller @default(EN_TALLER)
+  clienteId           String?           @map("cliente_id")
+  cliente             Cliente?          @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  clienteNombre       String            @map("cliente_nombre")
+  clienteTelefono     String?           @map("cliente_telefono")
+  clienteCorreo       String?           @map("cliente_correo")
+  asesorServicio      String?           @map("asesor_servicio")
+  vehiculoId          String?           @map("vehiculo_id")
+  vehiculo            Vehiculo?         @relation(fields: [vehiculoId], references: [id], onDelete: SetNull)
+  marca               String
+  modelo              String
+  anio                Int?
+  placa               String
+  kilometraje         Int?
+  color               String?
+  tipoCombustible     String            @default("GASOLINA") @map("tipo_combustible")
+  nivelCombustible    Int               @default(50) @map("nivel_combustible")
+  fechaCita           DateTime?         @map("fecha_cita")
+  fechaIngreso        DateTime?         @map("fecha_ingreso")
+  fechaPromesa        DateTime?         @map("fecha_promesa")
+  fechaDespacho       DateTime?         @map("fecha_despacho")
+  inspeccion          Json              @default("{}")
+  accesorios          Json              @default("{}")
+  danos               Json              @default("[]")
+  observacionesAsesor String?           @map("observaciones_asesor")
+  motivoIngreso       String?           @map("motivo_ingreso")
+  trabajoSolicitado   String?           @map("trabajo_solicitado")
+  trabajoRealizado    String?           @map("trabajo_realizado")
+  fechaTermino        DateTime?         @map("fecha_termino")
+  facturaDteId        String?           @map("factura_dte_id")
+  firmaCliente        String?           @map("firma_cliente")
+  firmaAsesor         String?           @map("firma_asesor")
+  stockConsumidoAt    DateTime?         @map("stock_consumido_at")
+  creadoPor           String            @map("creado_por")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  lineas              OrdenTallerLinea[]
+  fotos               OrdenIngresoFoto[]
+
+  @@unique([organizationId, numeroOrden])
+  @@map("ordenes_ingreso")
+}
+
+model OrdenTallerLinea {
+  id             String       @id @default(uuid())
+  ordenIngresoId String       @map("orden_ingreso_id")
+  ordenIngreso   OrdenIngreso @relation(fields: [ordenIngresoId], references: [id], onDelete: Cascade)
+  productoId     String?      @map("producto_id")
+  producto       Producto?    @relation(fields: [productoId], references: [id], onDelete: SetNull)
+  descripcion    String
+  cantidad       Decimal      @default(1) @db.Decimal(12, 4)
+  precioUni      Decimal      @default(0) @map("precio_uni") @db.Decimal(12, 4)
+  descuento      Decimal      @default(0) @db.Decimal(12, 4)
+  orden          Int          @default(0)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@index([ordenIngresoId])
+  @@map("orden_taller_lineas")
+}
+
+model OrdenIngresoFoto {
+  id             String       @id @default(uuid())
+  ordenIngresoId String       @map("orden_ingreso_id")
+  ordenIngreso   OrdenIngreso @relation(fields: [ordenIngresoId], references: [id], onDelete: Cascade)
+  storageKey     String       @map("storage_key")
+  etiqueta       String?
+  mimeType       String       @map("mime_type")
+  tamanoBytes    Int          @map("tamano_bytes")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@index([ordenIngresoId])
+  @@map("orden_ingreso_fotos")
+}
+
+model MhEnvioCounter {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  ambiente       String   @default("00")
+  lastIdEnvio    Int      @default(0) @map("last_id_envio")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@unique([organizationId, ambiente])
+  @@map("mh_envio_counters")
+}

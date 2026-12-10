@@ -1,0 +1,44 @@
+# ==============================================================================
+# Docker Compose para Base de Datos PostgreSQL — DTE El Salvador
+#
+# Uso:
+#   Levantar DB:   docker compose up -d
+#   Ver logs:      docker compose logs -f postgres
+#   Detener DB:    docker compose down
+#   Resetear data: docker compose down -v
+#
+# PostgreSQL dedicado al proyecto DTE (facturación + taller).
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dte_postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dte_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-dte_dev}
+      TZ: "America/El_Salvador"
+    volumes:
+      - dte_postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dte} -d ${POSTGRES_DB:-dte_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - dte_network
+
+networks:
+  dte_network:
+    name: dte_network
+    driver: bridge
+
+volumes:
+  dte_postgres_data:
+    name: dte_postgres_data

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BODY_CONSULTA_DTE",
+  "description": "Cuerpo de POST /fesv/recepcion/consultadte — Ministerio de Hacienda DTE 2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ambiente", "codigoGeneracion"],
+  "properties": {
+    "ambiente": {
+      "type": "string",
+      "enum": ["00", "01"]
+    },
+    "codigoGeneracion": {
+      "type": "string",
+      "pattern": "^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$"
+    }
+  }
+}

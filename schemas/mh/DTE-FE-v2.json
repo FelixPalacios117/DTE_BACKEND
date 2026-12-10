@@ -1,0 +1,372 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Factura Electrónica v2 - Ministerio de Hacienda de El Salvador",
+  "description": "Schema oficial Normativa DTE 2.0 para Factura Electrónica (tipo 01 versión 2)",
+  "type": "object",
+  "required": [
+    "identificacion",
+    "emisor",
+    "receptor",
+    "cuerpoDocumento",
+    "resumen"
+  ],
+  "properties": {
+    "identificacion": {
+      "type": "object",
+      "required": [
+        "version",
+        "ambiente",
+        "tipoDte",
+        "numeroControl",
+        "codigoGeneracion",
+        "tipoModelo",
+        "tipoOperacion",
+        "fecEmi",
+        "horEmi",
+        "tipoMoneda"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "enum": [2]
+        },
+        "ambiente": {
+          "type": "string",
+          "enum": ["00", "01"]
+        },
+        "tipoDte": {
+          "type": "string",
+          "enum": ["01"]
+        },
+        "numeroControl": {
+          "type": "string",
+          "pattern": "^DTE-01-[0-9A-Z]{8}-[0-9]{15}$"
+        },
+        "codigoGeneracion": {
+          "type": "string",
+          "pattern": "^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$"
+        },
+        "tipoModelo": {
+          "type": "integer",
+          "enum": [1]
+        },
+        "tipoOperacion": {
+          "type": "integer",
+          "enum": [1]
+        },
+        "tipoContingencia": {
+          "type": ["integer", "null"]
+        },
+        "motivoContin": {
+          "type": ["string", "null"]
+        },
+        "fecEmi": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "horEmi": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "tipoMoneda": {
+          "type": "string",
+          "enum": ["USD"]
+        }
+      }
+    },
+    "emisor": {
+      "type": "object",
+      "required": [
+        "nit",
+        "nrc",
+        "nombre",
+        "codActividad",
+        "descActividad",
+        "tipoEstablecimiento",
+        "direccion",
+        "telefono",
+        "correo"
+      ],
+      "properties": {
+        "nit": {
+          "type": "string"
+        },
+        "nrc": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codActividad": {
+          "type": "string"
+        },
+        "descActividad": {
+          "type": "string"
+        },
+        "nombreComercial": {
+          "type": ["string", "null"]
+        },
+        "tipoEstablecimiento": {
+          "type": "string"
+        },
+        "direccion": {
+          "type": "object",
+          "required": [
+            "departamento",
+            "municipio",
+            "distrito",
+            "complemento"
+          ],
+          "properties": {
+            "departamento": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "municipio": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "distrito": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "complemento": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "telefono": {
+          "type": "string"
+        },
+        "correo": {
+          "type": "string"
+        },
+        "codEstableMH": {
+          "type": ["string", "null"]
+        },
+        "codEstable": {
+          "type": ["string", "null"]
+        },
+        "codPuntoVentaMH": {
+          "type": ["string", "null"]
+        },
+        "codPuntoVenta": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "receptor": {
+      "type": "object",
+      "required": ["nombre"],
+      "properties": {
+        "tipoDocumento": {
+          "type": ["string", "null"]
+        },
+        "numDocumento": {
+          "type": ["string", "null"]
+        },
+        "nrc": {
+          "type": ["string", "null"]
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nombreComercial": {
+          "type": ["string", "null"]
+        },
+        "codActividad": {
+          "type": ["string", "null"]
+        },
+        "descActividad": {
+          "type": ["string", "null"]
+        },
+        "direccion": {
+          "type": ["object", "null"],
+          "properties": {
+            "departamento": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "municipio": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "distrito": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "complemento": {
+              "type": "string"
+            }
+          }
+        },
+        "telefono": {
+          "type": ["string", "null"]
+        },
+        "correo": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "cuerpoDocumento": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "numItem",
+          "tipoItem",
+          "cantidad",
+          "uniMedida",
+          "descripcion",
+          "precioUni",
+          "montoDescu",
+          "ventaNoSuj",
+          "ventaExenta",
+          "ventaGravada",
+          "ivaItem"
+        ],
+        "properties": {
+          "numItem": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tipoItem": {
+            "type": "integer"
+          },
+          "numeroDocumento": {
+            "type": ["string", "null"]
+          },
+          "cantidad": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "codigo": {
+            "type": ["string", "null"]
+          },
+          "codTributo": {
+            "type": ["string", "null"]
+          },
+          "uniMedida": {
+            "type": "integer"
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "precioUni": {
+            "type": "number",
+            "minimum": 0
+          },
+          "montoDescu": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ventaNoSuj": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ventaExenta": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ventaGravada": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tributos": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "string"
+            }
+          },
+          "psv": {
+            "type": "number"
+          },
+          "noGravado": {
+            "type": "number"
+          },
+          "ivaItem": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "required": [
+        "totalNoSuj",
+        "totalExenta",
+        "totalGravada",
+        "subTotalVentas",
+        "descuNoSuj",
+        "descuExenta",
+        "descuGravada",
+        "totalDescu",
+        "subTotal",
+        "totalPagar",
+        "totalLetras",
+        "condicionOperacion",
+        "pagos"
+      ],
+      "properties": {
+        "totalNoSuj": { "type": "number" },
+        "totalExenta": { "type": "number" },
+        "totalGravada": { "type": "number" },
+        "subTotalVentas": { "type": "number" },
+        "descuNoSuj": { "type": "number" },
+        "descuExenta": { "type": "number" },
+        "descuGravada": { "type": "number" },
+        "porcentajeDescuento": { "type": "number" },
+        "totalDescu": { "type": "number" },
+        "tributos": { "type": ["array", "null"] },
+        "subTotal": { "type": "number" },
+        "iva13": { "type": "number" },
+        "totalIva": { "type": "number" },
+        "ivaRete1": { "type": "number" },
+        "reteRenta": { "type": "number" },
+        "montoTotalOperacion": { "type": "number" },
+        "totalNoGravado": { "type": "number" },
+        "totalPagar": { "type": "number" },
+        "totalLetras": { "type": "string" },
+        "saldoFavor": { "type": "number" },
+        "condicionOperacion": { "type": "integer" },
+        "pagos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["codigo", "montoPago"],
+            "properties": {
+              "codigo": { "type": "string" },
+              "montoPago": { "type": "number" },
+              "referencia": { "type": ["string", "null"] },
+              "plazo": { "type": ["string", "null"] },
+              "periodo": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "numPagoElectronico": { "type": ["string", "null"] }
+      }
+    },
+    "documentoRelacionado": { "type": ["array", "null"] },
+    "otrosDocumentos": { "type": ["array", "null"] },
+    "ventaTercero": { "type": ["object", "null"] },
+    "extension": { "type": ["object", "null"] },
+    "apendice": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["campo", "etiqueta", "valor"],
+        "properties": {
+          "campo": { "type": "string" },
+          "etiqueta": { "type": "string" },
+          "valor": { "type": "string" }
+        }
+      }
+    }
+  }
+}

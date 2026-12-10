@@ -1,0 +1,67 @@
+# ==============================================================================
+# Docker Compose para Producción / Staging — DTE El Salvador (DB + API)
+#
+# Uso en VPS o servidor de producción:
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Ver logs:
+#   docker compose -f docker-compose.prod.yml logs -f
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dte_postgres_prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dte_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-dte_dev}
+      TZ: "America/El_Salvador"
+    volumes:
+      - dte_postgres_prod_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dte} -d ${POSTGRES_DB:-dte_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - dte_internal_net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dte_api_prod
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-dte}:${POSTGRES_PASSWORD:-dte_dev}@postgres:5432/${POSTGRES_DB:-dte_dev}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-key-for-dte-sv-dev-2026}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-24h}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-super-secret-refresh-key-for-dte-sv-dev-2026}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-7d}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      MH_API_URL_TEST: ${MH_API_URL_TEST:-https://apitest.dtes.mh.gob.sv}
+      MH_API_URL_PROD: ${MH_API_URL_PROD:-https://api.dtes.mh.gob.sv}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dte_internal_net
+
+networks:
+  dte_internal_net:
+    name: dte_internal_net
+    driver: bridge
+
+volumes:
+  dte_postgres_prod_data:
+    name: dte_postgres_prod_data
+
